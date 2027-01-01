@@ -1,6 +1,7 @@
 // Autosplitter by Mysterion_06_
 // Commissioned by LonerHero
 // Updated for version 1.0.0.4 support by PontonFSD
+// Added support for all difficulties by MagicSlinky
 state("NINJA GAIDEN SIGMA", "1.0.0.3"){
     byte cutscene: 0xC5B7C0; // 1 = Cutscenes; 2 = Going thru doors (buggy though)
     byte loading: 0x40BE034; // 1 = loading doors; 0 = gameplay
@@ -113,8 +114,16 @@ split{
     }
 
     // Final Split
-    if(current.chapter == 19 && current.curBossHP == 0 && current.maxBossHP == 12000){
-        return true;
+    if(current.chapter == 19 && current.curBossHP == 0 && old.curBossHP > 0 && old.curBossHP < 9600){
+        switch ((int)current.maxBossHP) {
+            case 9600:  // Ninja Dog
+            case 12000: // Normal
+            case 13200: // Hard
+            case 14400: // Very Hard & Master Ninja
+                return true;
+            default:
+                break;
+        }
     }
 
     // Item Splits
@@ -129,8 +138,8 @@ split{
     if(settings["GS"]){
         if(current.TotalScarabs > old.TotalScarabs){
             return true;
-	}
-}
+        }
+    }
 }
 
 /*
